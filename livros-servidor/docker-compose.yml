@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo:6
+    container_name: livraria-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  api:
+    build: .
+    container_name: livraria-servidor
+    ports:
+      - "3030:3030"
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/livraria
+
+volumes:
+  mongo-data:
